@@ -19,3 +19,17 @@ Update: `git pull && docker compose up -d --build`. Logs: `docker compose logs -
 Back up the `pgdata` volume if the run history matters.
 
 Memory: each worker process needs about 22 MB, so a 1 GB VPS is enough (plus Postgres and Caddy).
+
+## Without Docker (shared host with nginx and PostgreSQL) — how the live demo runs
+
+The live demo at `https://ads.aionlinetest.com` runs on an Ubuntu 22.04 host that already serves other sites with
+nginx and has PostgreSQL, so Docker/Caddy were not used. Everything is additive:
+
+1. Dedicated PostgreSQL role and database `adagg`; system user `adagg`; code in `/opt/ad-aggregator`.
+2. `uv venv --python 3.12 .venv && uv pip install ".[api]"`; settings in `/opt/ad-aggregator/.env`
+   (`DATABASE_URL`, `DATA_DIR`, `UPLOAD_DIR`, `RUN_WORKERS=2`); `alembic upgrade head`.
+3. systemd unit `ad-aggregator.service` runs `uvicorn api.main:app --host 127.0.0.1 --port 8010`.
+4. `npm run build` locally, copy `web/dist` to `/opt/ad-aggregator/site`.
+5. nginx site for the domain: serves `site/`, proxies `/api/` to `127.0.0.1:8010`; certificate via
+   `certbot certonly --webroot -w /var/www/html -d ads.aionlinetest.com`.
+6. The host disk is small, so only a 5M-row sample of `ad_data.csv` is placed in `data/`.

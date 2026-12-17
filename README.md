@@ -4,6 +4,8 @@ Solution to the Flinters Vietnam **FV-SEC-001 Software Engineer Challenge**: agg
 (26.8 million rows) and report the **top 10 campaigns by CTR** and the **top 10 by lowest CPA**.
 
 - The graded deliverable is the **CLI**: `python aggregator.py --input ... --output ...` (standard library only, no install needed).
+- **Live demo: https://ads.aionlinetest.com** (runs on a 5-million-row sample of the dataset; the full 1 GB file is
+  processed with the CLI, see below).
 - On top of the same core code there is a **web app** (FastAPI + React + PostgreSQL, Docker Compose) to run analyses
   and browse results.
 
