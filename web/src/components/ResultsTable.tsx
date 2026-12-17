@@ -1,4 +1,4 @@
-import { formatInteger } from '../format'
+import { formatInteger, formatMoney } from '../format'
 import type { ResultRow } from '../types'
 
 interface Props {
@@ -36,12 +36,12 @@ export function ResultsTable({ title, caption, rows, downloadHref }: Props) {
           </thead>
           <tbody>
             {rows.map((row, index) => (
-              <tr key={row.campaign_id}>
+              <tr key={row.campaign_id} className={index === 0 ? 'top-row' : undefined}>
                 <td>{index + 1}</td>
                 <td>{row.campaign_id}</td>
                 <td className="num">{formatInteger(row.total_impressions)}</td>
                 <td className="num">{formatInteger(row.total_clicks)}</td>
-                <td className="num">{row.total_spend}</td>
+                <td className="num">{formatMoney(row.total_spend)}</td>
                 <td className="num">{formatInteger(row.total_conversions)}</td>
                 <td className="num">{row.CTR}</td>
                 <td className="num">{row.CPA}</td>

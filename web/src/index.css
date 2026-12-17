@@ -86,3 +86,39 @@ table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.top-row td { font-weight: 600; }
+.top-row td:first-child { color: var(--accent); }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.chart { margin: 0; display: grid; gap: 6px; }
+.chart figcaption { font-size: 0.78rem; }
+
+.progress-wrap { display: grid; gap: 8px; }
+.progress { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; position: relative; }
+.progress::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 35%;
+  background: var(--accent); border-radius: 999px;
+  animation: slide 1.1s ease-in-out infinite;
+}
+@keyframes slide { from { left: -35%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .progress::after { animation: none; width: 100%; opacity: 0.5; } }
+
+.footer { margin-top: 28px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+.footer a { color: var(--accent); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --text: #e8eaef;
+    --muted: #9aa3b2;
+    --border: #2a2f3a;
+    --accent: #6c8cff;
+    --ok: #4cc38a;
+    --warn: #e0b341;
+    --bad: #ff7b72;
+  }
+  .history-item.selected { background: #1e2638; }
+  button, .button-link { color: #0f1115; }
+  .button-link { color: var(--accent); }
+}

@@ -22,6 +22,7 @@ describe('ResultsTable', () => {
     expect(within(rows[0]).getByText('0.0275')).toBeInTheDocument()
     expect(within(rows[0]).getByText('19.35')).toBeInTheDocument()
     expect(within(rows[0]).getByText('13,648,608,306')).toBeInTheDocument()
+    expect(within(rows[0]).getByText('394,780,333.96')).toBeInTheDocument()
   })
 
   it('links to the CSV download', () => {

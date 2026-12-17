@@ -20,7 +20,15 @@ export function RunResults({ run }: { run: RunDetail }) {
           </div>
           <StatusBadge status={run.status} />
         </header>
-        {!isTerminal(run.status) && <p role="status">Processing… this page updates automatically.</p>}
+        {!isTerminal(run.status) && (
+          <div role="status" className="progress-wrap">
+            <div className="progress" aria-hidden="true" />
+            <p>
+              {run.status === 'queued' ? 'Queued…' : 'Processing…'} Large files take up to a minute.
+              This page updates automatically.
+            </p>
+          </div>
+        )}
         {run.status === 'failed' && (
           <p role="alert" className="error">
             {run.error ?? 'The run failed.'}
@@ -68,9 +76,9 @@ export function RunResults({ run }: { run: RunDetail }) {
             downloadHref={csvUrl(run.id, 'ctr')}
           />
           <section className="card">
-            <h3>CTR by campaign</h3>
+            <h3>CTR by campaign (%)</h3>
             <Suspense fallback={<p className="muted">Loading chart…</p>}>
-              <MetricChart rows={run.top_ctr} metric="CTR" label="CTR" />
+              <MetricChart rows={run.top_ctr} metric="CTR" label="CTR (%)" />
             </Suspense>
           </section>
           <ResultsTable

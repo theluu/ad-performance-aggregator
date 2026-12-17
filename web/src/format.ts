@@ -12,3 +12,8 @@ export const formatSeconds = (seconds: number | null): string =>
   seconds === null ? '-' : `${seconds.toFixed(2)} s`
 
 export const formatTimestamp = (iso: string): string => new Date(iso).toLocaleString()
+
+export const formatMoney = (value: string): string => {
+  const [whole, fraction] = value.split('.')
+  return `${integer.format(Number(whole))}${fraction ? `.${fraction}` : ''}`
+}

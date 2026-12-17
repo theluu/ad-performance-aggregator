@@ -58,6 +58,12 @@ export default function App() {
           )}
         </div>
       </main>
+      <footer className="footer">
+        Source code:{' '}
+        <a href="https://github.com/theluu/ad-performance-aggregator" target="_blank" rel="noreferrer">
+          github.com/theluu/ad-performance-aggregator
+        </a>
+      </footer>
     </div>
   )
 }
