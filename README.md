@@ -59,7 +59,7 @@ curl -L -o ad_data.csv.zip \
 unzip ad_data.csv.zip && cd ..                         # -> data/ad_data.csv (1,043,304,870 bytes, 26,843,545 lines)
 
 python aggregator.py --input data/ad_data.csv --output results/
-# expect: 26843544 rows aggregated into 50 campaigns in ~25-110s; 0 malformed rows skipped
+# expect: 26843544 rows aggregated into 50 campaigns in ~15-110s (depends on CPU cores and Python version); 0 malformed rows skipped
 
 git diff --stat results/                               # empty: output is identical to the committed files
 ```
