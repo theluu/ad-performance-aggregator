@@ -1,5 +1,5 @@
-from collections.abc import Iterator
 import multiprocessing
+from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import BinaryIO
