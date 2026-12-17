@@ -1,6 +1,6 @@
 # PROMPTS
 
-Prompts typed to Claude Code, pasted as-is, in order. (Prompt 1 included the text of the recruiter's email and an attached PDF.)
+Prompts typed to the AI coding assistant, pasted as-is, in order. (Prompt 1 included the text of the recruiter's email and an attached PDF.)
 
 ## Prompt 1
 

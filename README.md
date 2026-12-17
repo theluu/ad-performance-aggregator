@@ -116,5 +116,5 @@ PostgreSQL service and builds both Docker images. Results were cross-checked ind
 
 ## AI usage
 
-This project was built with Claude Code. The raw prompts are in [PROMPTS.md](PROMPTS.md); the design and plan
-that guided the work are in [docs/superpowers/](docs/superpowers/).
+AI coding assistants were used while building this project. The raw prompts are in [PROMPTS.md](PROMPTS.md);
+the design is in [docs/design.md](docs/design.md).
