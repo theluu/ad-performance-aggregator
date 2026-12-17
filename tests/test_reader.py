@@ -12,7 +12,8 @@ def make_rows(count, seed=7):
     rng = random.Random(seed)
     return [
         f"CMP{rng.randint(1, 40):03d},2025-03-{rng.randint(1, 28):02d},"
-        f"{rng.randint(1, 9999)},{rng.randint(0, 99)},{rng.randint(0, 999)}.{rng.randint(0, 99):02d},"
+        f"{rng.randint(1, 9999)},{rng.randint(0, 99)},"
+        f"{rng.randint(0, 999)}.{rng.randint(0, 99):02d},"
         f"{rng.randint(0, 9)}\n"
         for _ in range(count)
     ]
