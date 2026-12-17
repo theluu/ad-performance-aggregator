@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import BinaryIO
@@ -58,7 +59,8 @@ def aggregate_file(
         for start, end in ranges:
             merged.merge(_aggregate_range(path, start, end))
         return merged
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    spawn = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=workers, mp_context=spawn) as pool:
         futures = [pool.submit(_aggregate_range, path, start, end) for start, end in ranges]
         for future in futures:
             merged.merge(future.result())

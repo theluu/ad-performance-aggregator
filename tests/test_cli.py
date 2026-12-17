@@ -63,9 +63,20 @@ def test_top_flag_limits_rows(tmp_path):
 def test_invalid_top_and_workers_rejected(tmp_path):
     for flag in ("--top", "--workers"):
         result = subprocess.run(
-            [sys.executable, "aggregator.py", "--input", str(FIXTURE), "--output", str(tmp_path),
-             flag, "0"],
-            cwd=ROOT, capture_output=True, text=True, check=False,
+            [
+                sys.executable,
+                "aggregator.py",
+                "--input",
+                str(FIXTURE),
+                "--output",
+                str(tmp_path),
+                flag,
+                "0",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
         )
         assert result.returncode == 2
 
@@ -73,7 +84,10 @@ def test_invalid_top_and_workers_rejected(tmp_path):
 def test_subprocess_invocation(tmp_path):
     result = subprocess.run(
         [sys.executable, "aggregator.py", "--input", str(FIXTURE), "--output", str(tmp_path)],
-        cwd=ROOT, capture_output=True, text=True, check=False,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert (tmp_path / "top10_cpa.csv").read_text().splitlines() == EXPECTED_CPA

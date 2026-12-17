@@ -5,7 +5,13 @@ from adagg.output import HEADER, format_row, write_csv
 def test_format_row():
     totals = CampaignTotals(125000, 6250, 12_500_500_000, 625)
     assert format_row("CMP042", totals) == [
-        "CMP042", "125000", "6250", "12500.50", "625", "0.0500", "20.00",
+        "CMP042",
+        "125000",
+        "6250",
+        "12500.50",
+        "625",
+        "0.0500",
+        "20.00",
     ]
 
 
